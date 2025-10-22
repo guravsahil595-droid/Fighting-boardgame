@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;700&display=swap');
+
+
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Crucial for reliable mobile layouts */
+}
+
+
+
+/* Body (Container) */
+body {
+    display: flex;
+    color: white;
+    background-color: black;
+    justify-content: center;
+    align-items: center; /* Center the board vertically */
+    min-height: 100vh;
+    padding: 10px;
+    font-family: 'Pappins',Arial, Helvetica, sans-serif;
+}
+
+.top-buttons {
+  position: absolute;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px;
+  background-color: rgba(0, 0, 0, 0.85);
+  z-index: 1000;
+}
+
+.top-buttons a {
+  color: white;
+  background-color: grey;
+  padding: 8px 15px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s;
+  font-size:clamp(18px, 6vw, 25px) ;
+}
+
+.top-buttons a:hover {
+  background-color: rgb(255, 137, 2);
+}
+
+/* Main Board */
+.board {
+    margin-top: 100px;
+    margin-bottom: 50px;
+    background-color: rgb(197, 167, 103);
+    width: 95vw; /* Scales with viewport width */
+    max-width: 900px; /* Limits size on large screens */
+    min-height: 80vh; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    padding: 15px; /* Add internal padding */
+    border-radius: 8px;
+}
+
+/* HP Containers */
+.hp1-container, .hp2-container {
+    display: inline-flex; /* Makes the HP blocks line up */
+    height: 40px; /* Defined height */
+    width: 90%; /* Scales HP bar width on mobile */
+    max-width: 400px; /* Max width constraint */
+    background-color: rgb(102, 101, 101);
+    margin: 10px 0;
+    border: 1px solid black;
+    overflow: hidden; /* Ensures blocks don't overflow the container */
+}
+
+/* HP Block - FIX FOR DISAPPEARING CONTAINERS */
+.hp-block {
+    /* Since max HP is 10, 10 blocks x 10% = 100% width of the container */
+    width: 10%; 
+    height: 100%; /* Take full height of the container */
+    background-color: rgb(255, 137, 2); /* Orange/HP color */
+    border-right: 1px solid black; /* Add right border to separate blocks */
+    /* Remove the 'display: inline-block;' as the parent is a flex container */
+}
+/* No border on the last block */
+.hp-block:last-child {
+    border-right: none; 
+}
+
+
+/* Player Sections */
+.player2, .player1 {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(18px, 6vw, 30px);
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    padding: 10px 0;
+}
+
+.player1 {
+    transform: rotate(180deg);
+}
+
+/* Roll Button Styling */
+.roll {
+    margin-top: 15px; 
+    font-size: clamp(18px, 6vw, 30px); /* Responsive font size */
+    padding: 8px 15px;
+    color: white;
+    font-weight: bold;
+    background-color: grey;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s;
+}
+
+.roll:hover {
+    background-color: rgb(75, 75, 75);
+}
+
+/* Reset Button (Adjusted for better positioning and style) */
+#reset {
+    font-size: 30px;
+    padding: 5px 10px;
+    font-weight: bold;
+    background-color: darkred;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 10px 0;
+    transition:background-color 0.2s ;
+}
+
+.winner{
+    font-size: clamp(15px, 5vw, 25px);
+}
+
+#reset:hover {
+    background-color: rgb(117, 23, 23);
+}
+
+.game-info {
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    max-width: 800px;
+    width: 90%;
+    margin: 20px auto; /* Center horizontally */
+    text-align: left;
+    font-size: clamp(20px, 5vw, 30px); /* Responsive font size */
+}
+
+.game-info h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.game-info ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.game-info li {
+    margin: 5px 0;
+}
+
+footer {
+    text-align: center;
+    color: #ccc;
+    font-size: clamp(25px, 7vw, 35px);
+    margin: 20px 0;
+}
+
+/* Media Query for Mobile Specific Adjustments */
+@media (max-width: 600px) {
+
+    .board {
+        min-height: 90vh;
+        padding: 10px;
+    }
+    .hp1-container, .hp2-container {
+        max-width: 95%; /* Wider HP bars on very small screens */
+    }
+}
+
+@media (min-width: 1100px){
+    .player1{
+        transform: rotate(0deg);
+    }
+
+}
+
+footer a {
+  color: rgb(129, 151, 158); /* light blue link */
+  text-decoration: none;
+  margin-left: 8px;
+  font-weight: bold;
+}
+
+footer a:hover {
+  text-decoration: underline;
+  color: rgb(116, 125, 146);
+}
+
+.mobile-note {
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 5px 10px;
+  font-size: 1rem;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  font-style: italic;
+}
